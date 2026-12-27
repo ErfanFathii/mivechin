@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mivechin · Build prompts</title>
+<link rel="icon" href="../public/brand.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#163729;background:#f4f6f1;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+main{width:min(1120px,93%);margin:32px auto}
+header{background:#123d2e;color:white;border-radius:22px;padding:36px 5%;position:relative;overflow:hidden}
+header p{max-width:680px;color:#dcf6e5;margin:6px 0}
+header img{width:53px;display:block;margin-bottom:26px}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.13;letter-spacing:-.04em;margin:12px 0}
+header b,small{text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:12px;color:#ffce58}
+article{display:grid;grid-template-columns:235px minmax(0,1fr);gap:26px;align-items:start;margin:28px 0}
+aside{position:sticky;top:15px;max-height:93vh;overflow:auto}
+nav a{display:flex;gap:12px;align-items:baseline;color:#244637;text-decoration:none;font-size:14px;line-height:1.35;padding:9px 5px}
+a:hover{text-decoration:underline}nav span{font-weight:bold;color:#39855a;min-width:20px}
+button{color:white;background:#126343;border:0;border-radius:12px;font:600 14px "Segoe UI",Arial;padding:11px 15px;cursor:pointer}
+button:hover{background:#0c452d}aside button{margin:12px 0 0;width:100%}
+section{background:white;border:1px solid #dfe7df;border-radius:20px;padding:clamp(18px,4vw,35px);margin-bottom:20px;scroll-margin-top:15px}
+section:target{border-color:#499f72}
+section button{float:right}small{color:#147048}h2{font-size:1.52rem;line-height:1.3;letter-spacing:-.02em;margin:10px 0 16px}
+blockquote{margin:0;color:#28392e;white-space:pre-line}
+footer{padding:15px 19px;margin-top:22px;background:#edf7ef;border-radius:12px;color:#22593c;font-size:15px}
+code{font:13px/1.7 Consolas,monospace;display:block;color:#54635b;margin-top:14px;overflow-wrap:anywhere}
+@media(max-width:820px){article{display:block}aside{position:static;margin-bottom:22px}nav{display:none}header{padding:25px}section button{font-size:12px}}
+@media print{body{background:white;font-size:11pt}article{display:block}aside,button,header img{display:none}header,section{color:black;background:white;padding:10px;margin-bottom:14px}header b,header p{color:#234}section{break-inside:avoid}h1{font-size:22pt}h2{font-size:15pt}main{width:100%;margin:0}footer{padding:6px;font-size:10pt}code{font-size:9pt}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img alt="" src="../public/brand.svg"><b>Mivechin &nbsp; / &nbsp; Version 2</b>
+<h1>Build the fruit shop in nine stages</h1>
+<p>These are AI-assisted reconstructions of how to ask for each part of the approved prototype. They were written after the build. The Git history records the staged import and subsequent work.</p>
+</header>
+<article>
+<aside>
+<nav><a href="#stage-0"><span>·</span>Project brief</a>
+<a href="#stage-1"><span>01</span>Design a shop that helps after checkout</a>
+<a href="#stage-2"><span>02</span>Build the Persian site structure</a>
+<a href="#stage-3"><span>03</span>Give the market real product pages</a>
+<a href="#stage-4"><span>04</span>Build accounts that keep each user's data separate</a>
+<a href="#stage-5"><span>05</span>Complete the order and receipt flow</a>
+<a href="#stage-6"><span>06</span>Compare two ways to fill a basket</a>
+<a href="#stage-7"><span>07</span>Turn completed checkouts into a freshness calendar</a>
+<a href="#stage-8"><span>08</span>Make recipes aware of the customer's fruit</a>
+<a href="#stage-9"><span>09</span>Prepare a repeatable demonstration</a>
+<a href="#stage-10"><span>·</span>Review the result</a>
+<a href="#stage-11"><span>·</span>Git workflow after approval</a></nav>
+<button type="button" id="print">Print or save as PDF</button>
+</aside>
+<div>
+<section id="stage-0">
+<button type="button" class="copy">Copy prompt</button>
+<small>Start here</small>
+<h2>Project brief</h2>
+<blockquote>i have a course project and what i have in mind is a web shop. lets assume we're gonna sell fruits on it. i want it to be persian and use iranyekan. also remember i may have to scroll on the codes and explain whatever she asks me so keep that in mind while writing them.</blockquote>
+<footer>Start here, then send the numbered prompts one at a time.</footer>
+
+</section>
+<section id="stage-1">
+<button type="button" class="copy">Copy prompt</button>
+<small>Stage 01</small>
+<h2>Design a shop that helps after checkout</h2>
+<blockquote>what i was thinking is as i am using ai to build the website then what i have actually added to a normal web shop matters more. lets say i bought some fruits today. what use would the website have for me tomorrow?
+
+plan it around that. also tell me what pages we're gonna have and what we should keep in the database.</blockquote>
+<footer><b>Check the result</b><br>I should be able to trace one package of strawberries from the catalog to a receipt, the calendar and a recipe, including what happens if I cancel the order.</footer>
+<code>Branch · docs/product-plan<br>Commit · docs: map household needs to pages and data</code>
+</section>
+<section id="stage-2">
+<button type="button" class="copy">Copy prompt</button>
+<small>Stage 02</small>
+<h2>Build the Persian site structure</h2>
+<blockquote>ok go for it. call it mivechin. i want the first page to look like a real fruit shop. use a proper image there and work on the font and colors.
+
+also i dont want everything to happen on a single page. i should be able to open each section separately and send its link to someone. check it on phone too.</blockquote>
+<footer><b>Check the result</b><br>Load a page by URL in a new tab. Turn off internet access and verify that the local images and type still appear. Check the header and bottom navigation at 375 pixels.</footer>
+<code>Branch · feat/persian-shop<br>Commit · feat: serve independent RTL pages with shared navigation</code>
+</section>
+<section id="stage-3">
+<button type="button" class="copy">Copy prompt</button>
+<small>Stage 03</small>
+<h2>Give the market real product pages</h2>
+<blockquote>now complete the shop itself. put like 16 different fruits there with a photo for each one, weight and price in toman. i should know if i am paying for a kilo or a pack.
+
+also lets say i filtered the cheaper ones and opened one of them. when i go back i want to be exactly where i was.</blockquote>
+<footer><b>Check the result</b><br>Sort by the lowest sale price and open a fruit. Going back should restore the order and filters. Check that 20% off 180,000 gives 144,000 tomans.</footer>
+<code>Branch · feat/persian-shop<br>Commit · feat: add a searchable fruit market and product pages</code>
+</section>
+<section id="stage-4">
+<button type="button" class="copy">Copy prompt</button>
+<small>Stage 04</small>
+<h2>Build accounts that keep each user's data separate</h2>
+<blockquote>work on the accounts section. by complete i mean i should be able to register with my mobile number, edit my profile, have more than one address, save the fruits i like and recover my password too.
+
+we're gonna test it local so how do we do the recovery without sending sms? also test it with two different accounts.</blockquote>
+<footer><b>Check the result</b><br>A second user must be unable to edit the first user's address. A duplicate mobile number must fail. Resetting with a recovery code should end the old session and the same code must fail on reuse.</footer>
+<code>Branch · feat/persian-shop<br>Commit · feat: add customer sessions and account management</code>
+</section>
+<section id="stage-5">
+<button type="button" class="copy">Copy prompt</button>
+<small>Stage 05</small>
+<h2>Complete the order and receipt flow</h2>
+<blockquote>i added two things to my cart and now you want me to login to complete my order. what happens to those two?
+
+keep them there. also let me choose the address and delivery time and see the order later on my account. lets assume delivery is 45 thousand and over 600 thousand its free. do the calculation on the server too. payment is just for the demo.</blockquote>
+<footer><b>Check the result</b><br>One mango and one discounted strawberry pack should cost 474,000 tomans including delivery. Editing the address later must leave the original receipt intact.</footer>
+<code>Branch · feat/persian-shop<br>Commit · feat: save validated orders and itemized receipts</code>
+</section>
+<section id="stage-6">
+<button type="button" class="copy">Copy prompt</button>
+<small>Stage 06</small>
+<h2>Compare two ways to fill a basket</h2>
+<blockquote>lets assume we're 3 people and i have 550 thousand toman to buy fruits for 5 days. what should i buy?
+
+i want the website to answer this. give me a suggestion based on what i like and meanwhile show me how much cheaper i could do it. include delivery too. if i liked the apple in your suggestion i should be able to keep it and change the rest.
+
+also show me day by day how these are gonna be enough for us. i may want to save or print it. keep the logic somewhere i can easily explain it.</blockquote>
+<footer><b>Check the result</b><br>For three people and five days, try 550,000 tomans and compare the two totals. Lock a fruit and try another combination. Then try 100,000 tomans with no locks. Nothing above budget should enter the cart automatically.</footer>
+<code>Branch · feat/persian-shop<br>Commit · feat: compare preferred and minimum-cost fruit baskets</code>
+</section>
+<section id="stage-7">
+<button type="button" class="copy">Copy prompt</button>
+<small>Stage 07</small>
+<h2>Turn completed checkouts into a freshness calendar</h2>
+<blockquote>ok now i have bought strawberries and apples. obviously i would prefer to have the strawberries first. can we have a persian calendar based on what i have actually ordered and show me what to have first?
+
+if i used one pack i should be able to mark it there and undo it too. also what happens if i cancel the order?</blockquote>
+<footer><b>Check the result</b><br>Purchase strawberries and bananas together. Strawberries should appear first. Use a pack, undo the action and cancel the order. The calendar should stop counting both packs.</footer>
+<code>Branch · feat/persian-shop<br>Commit · feat: derive a two-week fruit calendar from purchases</code>
+</section>
+<section id="stage-8">
+<button type="button" class="copy">Copy prompt</button>
+<small>Stage 08</small>
+<h2>Make recipes aware of the customer's fruit</h2>
+<blockquote>what if we add a kitchen section too? lets say i want to make a strawberry banana smoothie for 2 and i already have bananas from my last order. why should it add bananas to my cart again?
+
+use the same information we have in the calendar. see whats in my cart too. also change the amounts if i say we're 6 instead of 2. add a few more recipes with photos.</blockquote>
+<footer><b>Check the result</b><br>For a two-person strawberry and banana smoothie, start with a strawberry pack in the cart. Only bananas should be added. Order both and mark strawberries used. The same recipe should now ask for strawberries alone.</footer>
+<code>Branch · feat/persian-shop<br>Commit · feat: scale recipes and add only missing fruit</code>
+</section>
+<section id="stage-9">
+<button type="button" class="copy">Copy prompt</button>
+<small>Stage 09</small>
+<h2>Prepare a repeatable demonstration</h2>
+<blockquote>now go through the whole thing as if you're the one buying. start with an empty cart, order something, use it in the calendar and see what happens to the recipes.
+
+also i may have like 4 minutes to present it. tell me what to show her and which parts of the code i should be ready to explain. try running it from the zip on a clean folder too.</blockquote>
+<footer><b>Check the result</b><br>A classmate with Node.js 24 should be able to extract the project, start it with no package installation, create a new account and reproduce the smoothie demonstration.</footer>
+<code>Branch · test/classroom-demo<br>Commit · test: verify the shopping journey and document the demo</code>
+</section>
+<section id="stage-10">
+<button type="button" class="copy">Copy prompt</button>
+<small>Repeatable check</small>
+<h2>Review the result</h2>
+<blockquote>did you actually test it? show me one example with the numbers and go through the part of the code that does it. also see what happens if i change my mind and go back a step.</blockquote>
+<footer>Repeat this review after each stage.</footer>
+
+</section>
+<section id="stage-11">
+<button type="button" class="copy">Copy prompt</button>
+<small>Optional step</small>
+<h2>Git workflow after approval</h2>
+<blockquote>this version is approved. do the github work for it. i want the prompts along with their related commits and i want the branches, prs and merges to be organized too.
+
+also deploy it on github pages. check the link yourself and tell me what works differently there compared to the one i have local.</blockquote>
+<footer>Preserve the true starting point and dates. Label a staged rebuild explicitly.</footer>
+
+</section>
+</div>
+</article>
+</main>
+<script>
+document.querySelector('#print').onclick = () => window.print()
+for (const button of document.querySelectorAll('.copy')) {
+  button.onclick = async () => {
+    const prompt = button.parentElement.querySelector('blockquote')
+    try {
+      await navigator.clipboard.writeText(prompt.textContent)
+      button.textContent = 'Copied'
+    } catch {
+      const selection = window.getSelection()
+      selection.selectAllChildren(prompt)
+      button.textContent = 'Press Ctrl+C'
+    }
+    setTimeout(() => button.textContent = 'Copy prompt', 2000)
+  }
+}
+</script>
+</body>
+</html>
