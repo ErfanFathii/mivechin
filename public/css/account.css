@@ -1,0 +1,111 @@
+/* Forms and identity */
+form[data-api] { display: grid; gap: 18px }
+main label { font-size: .9rem; font-weight: 720; display: block }
+main input:not([type=checkbox],[type=radio],[type=range],[type=hidden]), main textarea, .pair select {
+  display: block; border-radius: 12px; border: 1px solid #d5e0d9;
+  width: 100%; margin-top: 6px; background: #fcfdfc; padding: 11px 14px; font-size: 1rem; font-weight: 510;
+}
+main input:focus, main textarea:focus { outline: 2px solid #07844f55; border-color: var(--green) }
+main input[type=radio], main input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--green); flex: none }
+textarea { resize: vertical }
+.password { display: block; position: relative }
+.password .square { position: absolute; right: 4px; bottom: 4px; color: var(--muted) }
+main .password input[name]:not([type=checkbox],[type=radio],[type=range],[type=hidden]) { padding-right: 50px }
+form output { background: var(--pale); padding: 20px; direction: ltr; text-align: center; user-select: all; border-radius: 15px }
+.auth { width: min(940px,100%); margin: 20px auto; padding: 0; gap: 0; overflow: hidden }
+.auth > div { padding: clamp(24px, 3.4vw, 52px) }
+.auth > img { width: 100%; height: 100%; object-fit: cover; object-position: 14% center }
+.auth h1 { font-size: 1.65rem; margin: 12px 0 25px }
+.auth .more { font-size: .82rem; min-height: 28px }
+.account-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: start }
+.account-grid > section > h1 { font-size: 1.75rem; margin-bottom: 20px }
+.account-grid aside { padding: 15px }
+.identity { padding: 14px; border-radius: 15px; background: var(--pale); margin-bottom: 15px }
+.identity .icon { width: 35px; height: 35px; color: var(--green) }
+.account-grid aside nav { display: grid; gap: 2px }
+.account-grid aside nav > * { display: flex; padding: 11px 13px; align-items: center; gap: 12px; font-size: .92rem; font-weight: 650; border-radius: 13px }
+.account-grid .selected, .account-grid aside a:hover { background: var(--shade); color: var(--green) }
+.account-grid aside .selected { color: white; background: var(--green) }
+.account-grid aside nav .icon { width: 20px }
+.account-grid .products { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.account-grid form { max-width: 655px }
+.account-grid form p { font-size: .87rem }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px }
+.stats a { display: grid; padding: 20px; background: #f3f8f3; color: var(--muted); border-radius: 19px; font-size: .86rem }
+.stats b { font-size: 1.55rem; font-weight: 850; color: var(--forest) }
+.strip {
+  margin: 18px 0; background: var(--pale); border-radius: 17px; padding: 19px; display: flex;
+  align-items: center; gap: 12px; flex-wrap: wrap; font-weight: 730; color: var(--green);
+}
+.strip > :last-child { margin-right: auto }
+.record { display: block; margin-bottom: 15px }
+.record strong .icon { width: 17px; margin-right: 8px }
+.record p { margin-block: 9px; font-size: .9rem }
+.fruit-line { flex-wrap: wrap; padding: 13px 0; border-bottom: 1px solid var(--hair); margin-bottom: 12px }
+.fruit-line img { width: 68px; height: 68px; object-fit: contain }
+a.record:hover { border-color: #9abfa9 }
+
+/* Line items, checkout and receipt */
+.item { display: flex; align-items: center; gap: 18px; padding: 17px 0; border-bottom: 1px solid var(--hair); flex-wrap: wrap }
+.item:last-child { border-bottom: none }
+.item img { flex: none; width: 74px; height: 74px; object-fit: contain }
+.item > div:nth-child(2) { flex: 1 }
+.item > div > b { font-size: .83rem; color: var(--green) }
+.item p { font-size: .84rem; line-height: 1.8 }
+.item h3 { font-size: .98rem; line-height: 1.9 }
+.item strong { white-space: nowrap; font-size: .99rem }
+.cart-item { gap: 22px }
+.cart-item img { width: 88px; height: 88px }
+.cart-item strong { min-width: 116px; text-align: left }
+.planner-item { gap: 9px; padding-block: 13px }
+.planner-item img { width: 60px; height: 60px; margin-left: 5px }
+.planner-item .square { color: var(--muted) }
+.planner-item .icon { width: 19px }
+.totals { display: grid; gap: 12px; font-size: .94rem }
+.totals > div { display: flex; gap: 10px; align-items: center; justify-content: space-between }
+.totals .sum { border-top: 1px dashed #ccdbcf; padding-top: 18px; font-weight: 750 }
+.sum b { font-size: 1.17rem; color: var(--forest); font-weight: 850 }
+progress { accent-color: var(--green); width: 100%; height: 8px; display: block; margin-top: 10px }
+.choice { display: flex; align-items: center; gap: 10px; cursor: pointer; border-radius: 14px; border: 1px solid var(--hair); padding: 14px }
+.choice:has(input:checked) { border-color: var(--green); background: #f3fbf6 }
+.choice span { display: block; color: var(--muted); font-weight: 520 }
+.choice b { color: var(--ink) }
+#summary .between { font-size: .89rem; color: var(--muted); padding-block: 4px }
+#summary .totals { border-top: 1px solid var(--hair); margin-top: 15px; padding-top: 15px }
+@media (max-width: 1120px) {
+  .account-grid { grid-template-columns: 230px minmax(0,1fr); gap: 20px }
+  .item { gap: 12px }
+  .planner-item { gap: 6px }
+  .planner-item img { width: 54px }
+}
+@media (max-width: 995px) {
+  .account-grid { display: block }
+  .account-grid aside { padding: 0; border: 0; box-shadow: none; margin-bottom: 25px }
+  .account-grid aside nav { display: flex; overflow: auto; gap: 7px; padding-bottom: 3px }
+  .account-grid aside nav > * { white-space: nowrap; flex-shrink: 0; border: 1px solid var(--hair); font-size: .84rem; gap: 5px }
+}
+@media (max-width: 760px) {
+  .auth { margin: 0 auto; padding: 0 }
+  .auth > img { display: none }
+  .auth > div { padding: 22px }
+  .auth h1 { margin-bottom: 12px; font-size: 1.45rem }
+  .auth > div > img { width: 44px; height: 47px }
+  .stats { gap: 8px; grid-template-columns: repeat(2, 1fr) }
+  .stats a { padding: 13px; font-size: .83rem }
+  .stats a:last-child { grid-column: 1/-1 }
+  .stats b { font-size: 1.2rem }
+  .account-grid .products { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .strip { font-size: .89rem }
+  .item img { width: 54px; height: 54px }
+  .item h3 { font-size: .88rem }
+  .item p { font-size: .76rem }
+  .item strong { font-size: .89rem }
+  .cart-item > div:nth-child(2) { min-width: calc(100% - 78px) }
+  .cart-item strong { margin-right: auto }
+  .planner-item { display: grid; grid-template-columns: 42px minmax(0,1fr) 44px 44px; gap: 4px }
+  .planner-item img { width: 41px; height: 45px }
+  .planner-item > div { grid-column: 2/5 }
+  .planner-item strong { grid-column: 1/3; margin-right: 46px }
+  .planner-item .square { background: var(--shade) }
+  .item > div:nth-child(2) { min-width: 116px }
+}
