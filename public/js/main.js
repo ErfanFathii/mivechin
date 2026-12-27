@@ -1,3 +1,4 @@
+import { page, currentPath } from './paths.js'
 import { userId, post, notify, errorMessage, controls, cartItems, changeCart, mergeGuestCart } from './client.js'
 import { icon, number } from './shared.js'
 
@@ -12,12 +13,12 @@ function updateCart() {
 async function toggleFavorite(button) {
   if (!userId) {
     sessionStorage.setItem('save-favorite', button.dataset.favorite)
-    location.href = '/login?next=' + encodeURIComponent(location.pathname + location.search)
+    location.href = '/login?next=' + encodeURIComponent(currentPath() + location.search)
     return
   }
   const saved = button.getAttribute('aria-pressed') !== 'true'
   await post('favorite', { product: button.dataset.favorite, saved })
-  if (location.pathname === '/account/favorites') return location.reload()
+  if (currentPath() === '/account/favorites') return location.reload()
   button.setAttribute('aria-pressed', saved)
   notify(saved ? 'به علاقه‌مندی‌ها اضافه شد' : 'از علاقه‌مندی‌ها حذف شد')
 }
@@ -35,7 +36,7 @@ async function click(button) {
   }
   if (data.delta) {
     changeCart([{ id: data.id, quantity: Number(data.delta) }])
-    if (data.delta === '1' && location.pathname !== '/cart') notify('به سبد اضافه شد', true)
+    if (data.delta === '1' && currentPath() !== '/cart') notify('به سبد اضافه شد', true)
   }
   if (data.list) {
     const items = data.list.split(',').map(line => {
@@ -43,7 +44,7 @@ async function click(button) {
       return { id, quantity: Number(count) }
     })
     changeCart(items, 'missing' in data)
-    location.href = '/cart'
+    location.href = page('/cart')
   }
   if (data.favorite) await toggleFavorite(button)
   if (data.consume) {
@@ -54,13 +55,13 @@ async function click(button) {
     const message = data.remove === 'cancel' ? 'این سفارش لغو شود؟' : 'این مورد حذف شود؟'
     if (confirm(message)) {
       await post(data.remove, { id: data.id })
-      location.replace(location.pathname)
+      location.replace(page(currentPath()))
     }
   }
   if ('logout' in data) {
     await post('logout')
     sessionStorage.removeItem('save-favorite')
-    location.replace('/')
+    location.replace(page('/'))
   }
   if ('reveal' in data) {
     const input = button.previousElementSibling
@@ -100,7 +101,7 @@ document.querySelectorAll('form[data-api]').forEach(form => {
         return
       }
       if (['profile', 'password'].includes(action)) sessionStorage.setItem('flash', 'تغییرات ذخیره شد')
-      location.replace(form.dataset.next || '/account')
+      location.replace(page(form.dataset.next || '/account'))
     } catch (error) {
       if (error instanceof TypeError) return errorMessage(error)
       const message = form.querySelector('[role=alert]') || document.createElement('p')
