@@ -1,3 +1,4 @@
+import { base } from './paths.js'
 import { number, icon, link, escape } from './shared.js'
 import { byId } from './catalog.js'
 
@@ -54,6 +55,10 @@ export function controls(id, full = false) {
 }
 
 export async function post(action, data = {}) {
+  if (base) {
+    const { demoAction } = await import('../../demo/store.js')
+    return demoAction(action, data)
+  }
   const response = await fetch('/api/' + action, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...data, userId })

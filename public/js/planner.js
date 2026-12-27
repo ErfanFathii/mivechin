@@ -1,3 +1,4 @@
+import { page } from './paths.js'
 import { planBasket } from './optimizer.js'
 import { byId, calculate } from './catalog.js'
 import { money, icon, number, picture, link, escape } from './shared.js'
@@ -59,7 +60,7 @@ function comparison() {
 function row(product) {
   const pinned = keep.includes(product.id)
   return `<div class="item planner-item">
-    <a href="/fruit/${product.id}">${picture(product.id, product.name)}</a>
+    <a href="${page('/fruit/' + product.id)}">${picture(product.id, product.name)}</a>
     <div><h3>${product.name}</h3>
       <p>${product.unit} · ${number(product.portions)} سهم · ${product.taste}</p>
     </div>
@@ -75,7 +76,7 @@ function render() {
   const params = new URLSearchParams(new FormData(form))
   keep.forEach(id => params.append('keep', id))
   params.set('index', index)
-  history.replaceState(null, '', '/planner?' + params)
+  history.replaceState(null, '', page('/planner?' + params))
   const plan = results[index]
   if (!plan) {
     output.innerHTML = `<div class="empty">${icon('shopping-basket')}
@@ -174,7 +175,7 @@ output.onsubmit = async event => {
   const title = new FormData(event.target).get('title')
   try {
     await post('save-basket', { title, ids })
-    location.href = '/account/baskets'
+    location.href = page('/account/baskets')
   } catch (error) { errorMessage(error) }
 }
 calculatePlans()

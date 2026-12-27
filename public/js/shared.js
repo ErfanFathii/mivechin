@@ -1,8 +1,10 @@
+import { page, asset } from './paths.js'
+
 // Formatting functions can run in both Node and the browser.
 export const number = value => value.toLocaleString('fa-IR')
 export const money = value => `${number(value)} <small>تومان</small>`
-export const icon = name => `<svg class="icon" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`
-export const picture = (id, alt = '') => `<img src="/images/${id}.webp" alt="${alt}" loading="lazy">`
+export const icon = name => `<svg class="icon" aria-hidden="true"><use href="${asset('/icons.svg')}#${name}"/></svg>`
+export const picture = (id, alt = '') => `<img src="${asset('/images/' + id + '.webp')}" alt="${alt}" loading="lazy">`
 export const date = time => new Date(time).toLocaleDateString('fa-IR', { day: 'numeric', month: 'long', year: 'numeric' })
 
 export function escape(text = '') {
@@ -11,7 +13,7 @@ export function escape(text = '') {
 }
 
 export function link(url, label, style = 'btn primary') {
-  return `<a class="${style}" href="${escape(url)}">${label}</a>`
+  return `<a class="${style}" href="${escape(page(url))}">${label}</a>`
 }
 
 export function empty(symbol, title, action = link('/market', 'بازار میوه')) {
