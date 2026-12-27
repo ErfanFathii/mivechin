@@ -7,7 +7,7 @@ import { layout } from './layout.js'
 import { empty } from '../public/js/shared.js'
 
 // Every link requests a new HTML document. Query parameters preserve filters.
-function resolve(path, params, shop) {
+export function resolve(path, params, shop) {
   switch (path) {
     case '/': return home(shop)
     case '/market': return market(shop, params)

@@ -1,3 +1,4 @@
+import { page } from './paths.js'
 import { cartItems, controls, clearCart, post, errorMessage } from './client.js'
 import { number, link, empty, icon, money, picture, totals } from './shared.js'
 import { byId, calculate, freeDeliveryAt } from './catalog.js'
@@ -8,8 +9,8 @@ const checkout = document.querySelector('#checkout')
 function cartRow({ id, quantity }) {
   const fruit = byId(id)
   return `<div class="item cart-item">
-    <a href="/fruit/${id}">${picture(id, fruit.name)}</a>
-    <div><a href="/fruit/${id}"><h3>${fruit.name}</h3></a><p>${fruit.unit}</p></div>
+    <a href="${page('/fruit/' + id)}">${picture(id, fruit.name)}</a>
+    <div><a href="${page('/fruit/' + id)}"><h3>${fruit.name}</h3></a><p>${fruit.unit}</p></div>
     ${controls(id)}
     <strong>${money(quantity * fruit.salePrice)}</strong>
   </div>`
@@ -37,7 +38,7 @@ function render() {
         </aside>
       </div>` : empty('shopping-basket', 'سبد خرید شما خالی است', link('/planner', 'پیشنهاد سبد هوشمند'))
   } else {
-    if (!items.length) return location.replace('/cart')
+    if (!items.length) return location.replace(page('/cart'))
     const lines = items.map(i => `
       <div class="between"><span>${byId(i.id).name}</span><b>× ${number(i.quantity)}</b></div>`)
     document.querySelector('#summary').innerHTML = lines.join('') + totals(amounts)
@@ -53,7 +54,7 @@ if (checkout) {
       const details = Object.fromEntries(new FormData(checkout))
       const { orderId } = await post('order', { ...details, items: cartItems() })
       clearCart()
-      location.replace('/orders/' + orderId + '?success=1')
+      location.replace(page('/orders/' + orderId + '?success=1'))
     } catch (error) {
       checkout.ariaBusy = 'false'
       errorMessage(error)
