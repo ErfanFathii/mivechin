@@ -1,11 +1,12 @@
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs'
 import { products } from '../public/js/catalog.js'
 import { recipes } from '../public/js/recipes.js'
+import { accountPaths } from '../pages/account.js'
 
 // Each URL has a physical document, so refresh and direct links work on Pages.
 const base = '/mivechin'
-const routes = ['', 'market', 'about', 'cart', 'checkout', 'orders', 'account',
-  'account/orders', 'account/favorites', 'account/baskets', 'planner', 'fresh',
+const routes = ['', 'market', 'about', 'cart', 'checkout', 'orders',
+  ...accountPaths, 'address/new', 'address/edit', 'planner', 'fresh',
   'schedule', 'kitchen', ...products.map(p => 'fruit/' + p.id),
   ...recipes.map(r => 'recipe/' + r.id)]
 
@@ -26,15 +27,13 @@ const shell = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; form-action 'self'; base-uri 'none'">
-  <title>میوه‌چین | پروژه دانشگاهی</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; form-action 'self'; base-uri 'none'">
+  <title>میوه‌چین</title>
   <link rel="icon" href="${base}/public/brand.svg">
   ${styles.map(name => '<link rel="stylesheet" href="' + base + '/public/css/' + name + '.css">').join('\n  ')}
-  <style>.demo-banner{background:#103f2c;color:white;text-align:center;padding:5px 12px;font-size:12px}</style>
   <script type="module" src="${base}/demo/start.js"></script>
 </head>
 <body>
-  <div class="demo-banner">پروژه دانشگاهی · خرید آزمایشی است و اطلاعات فقط در همین مرورگر ذخیره می‌شود.</div>
   <noscript>برای نمایش فروشگاه، جاوااسکریپت مرورگر را فعال کنید.</noscript>
 </body>
 </html>`

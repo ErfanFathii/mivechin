@@ -6,6 +6,11 @@ export function page(path) {
   if (!base) return path
   const url = new URL(path, location.origin)
   const receipt = url.pathname.match(/^\/orders\/(\d+)$/)
+  const address = url.pathname.match(/^\/address\/(\d+)$/)
+  if (address) {
+    url.pathname = '/address/edit'
+    url.searchParams.set('id', address[1])
+  }
   if (receipt) {
     url.pathname = '/orders'
     url.searchParams.set('id', receipt[1])
@@ -16,5 +21,6 @@ export function page(path) {
 export function currentPath() {
   const path = location.pathname.slice(base.length).replace(/\/$/, '') || '/'
   if (base && path === '/orders') return '/orders/' + new URLSearchParams(location.search).get('id')
+  if (base && path === '/address/edit') return '/address/' + new URLSearchParams(location.search).get('id')
   return path
 }

@@ -10,7 +10,7 @@ A Persian fruit shop that helps households decide what to buy, when to use it an
 
 Compare the two baskets for three people over five days. Open the daily schedule to see where the extra portions go. Then try the [smoothie recipe](https://erfanfathii.github.io/mivechin/recipe/pink/), buy its two fruit ingredients and mark one pack as used in the calendar. Revisit the recipe to see what changed.
 
-The public demo has one fictional shopper and two sample addresses. Orders, favorites, baskets and consumption stay in that browser. Use the reset button in the account screen to start again. The local version includes registration, password recovery, personal addresses and SQLite storage. Both versions simulate purchases.
+The public demo starts with a fictional shopper and two editable sample addresses. Use a nickname and fictional addresses. Profile edits, addresses, orders, favorites, baskets and consumption stay in that browser. Account security lets you hide display details and reset demo data. The local version includes registration, password changes, recovery and SQLite storage. Both versions simulate purchases.
 
 The first three pull requests import the approved prototype. Each of the nine numbered commits includes an AI-assisted reconstruction of its build prompt. The subsequent pull requests adapt the site to GitHub Pages and automate deployment.
 
@@ -43,7 +43,7 @@ Use Node.js 24. No package installation, API key or separate database service is
 | `pages/schedule.js` | Preview daily servings before purchase, starting with the shortest quality window. |
 | `pages/tools.js`, `public/js/recipes.js` | Planner markup, calendar, remaining packs, recipe matching and shopping quantities. |
 | `public/js/main.js`, `public/css/` | Shared actions, form submissions, responsive layout and right-to-left styling. |
-| `schema.sql`, `tests/shop.test.js` | Seven related tables and eleven automated tests. |
+| `schema.sql`, `tests/` | Seven related tables, local server tests and browser demo checks. |
 
 ## From a click to a receipt
 

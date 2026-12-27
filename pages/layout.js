@@ -19,7 +19,7 @@ function nav(path) {
 
 export function layout(page, shop, url) {
   const { user } = shop
-  const name = user ? escape(user.name.split(' ')[0]) : 'ورود و ثبت‌نام'
+  const name = user ? (shop.privateView ? 'حساب من' : escape(user.name.split(' ')[0])) : 'ورود و ثبت‌نام'
   const query = escape(url.searchParams.get('q') || '')
   return `<!doctype html>
 <html lang="fa" dir="rtl">

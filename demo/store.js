@@ -3,19 +3,21 @@ import { byId, calculate } from '../public/js/catalog.js'
 // One fictional customer per browser. The demo never collects credentials.
 const key = 'mivechin.pages.v2'
 export const customer = { id: 1, name: 'مهمان میوه‌چین', phone: '۰۹۱۲•••••••' }
-const addresses = [
+const sampleAddresses = [
   { id: 1, title: 'خانه', city: 'تهران', street: 'خیابان نمونه، پلاک ۱' },
   { id: 2, title: 'دانشگاه', city: 'تهران', street: 'دانشکده مهندسی، ساختمان نمونه' }
 ]
 
 export function readShop() {
   const saved = JSON.parse(localStorage.getItem(key) || '{}')
-  return { user: customer, addresses, favorites: saved.favorites || [],
+  const user = { ...customer, name: saved.name || customer.name }
+  const addresses = saved.addresses ?? sampleAddresses.map(a => ({ ...a }))
+  return { user, addresses, demo: true, privateView: saved.privateView === true, favorites: saved.favorites || [],
     baskets: saved.baskets || [], orders: saved.orders || [] }
 }
 
 function checkout(shop, data) {
-  const address = addresses.find(a => a.id === Number(data.address))
+  const address = shop.addresses.find(a => a.id === Number(data.address))
   if (!address || !data.items.length) throw Error('نشانی و سبد را بررسی کنید.')
   const items = data.items.map(({id, quantity}) => {
     const fruit = byId(id)
@@ -24,14 +26,44 @@ function checkout(shop, data) {
   const { shipping, total } = calculate(data.items)
   const id = (shop.orders[0]?.id || 0) + 1
   shop.orders.unshift({ id, items, shipping, total, canceled: 0, slot: data.slot,
-    recipient: customer.name, destination: address.city + '، ' + address.street, created: Date.now() })
+    recipient: shop.user.name, destination: address.city + '، ' + address.street, created: Date.now() })
   return { orderId: id, total }
+}
+
+function field(value, min, max) {
+  const text = String(value ?? '').trim()
+  if (text.length < min || text.length > max) throw Error('طول متن وارد شده معتبر نیست.')
+  return text
 }
 
 export function demoAction(action, data) {
   const shop = readShop()
   let result = {}
   switch (action) {
+    case 'profile':
+      shop.user.name = field(data.name, 2, 60)
+      break
+    case 'privacy':
+      shop.privateView = data.privateView === 'on'
+      break
+    case 'address': {
+      const values = {
+        title: field(data.title, 2, 24),
+        city: field(data.city, 2, 40),
+        street: field(data.street, 8, 250)
+      }
+      if (data.id) {
+        const address = shop.addresses.find(a => a.id === Number(data.id))
+        if (!address) throw Error('نشانی پیدا نشد.')
+        Object.assign(address, values)
+      } else {
+        shop.addresses.unshift({ id: Date.now(), ...values })
+      }
+      break
+    }
+    case 'delete-address':
+      shop.addresses = shop.addresses.filter(a => a.id !== Number(data.id))
+      break
     case 'favorite':
       shop.favorites = shop.favorites.filter(id => id !== data.product)
       if (data.saved) shop.favorites.push(data.product)
@@ -64,8 +96,10 @@ export function demoAction(action, data) {
     }
     default: throw Error('این گزینه در نسخه محلی فعال است.')
   }
-  const { orders, favorites, baskets } = shop
-  localStorage.setItem(key, JSON.stringify({ orders, favorites, baskets }))
+  const { orders, favorites, baskets, addresses, privateView } = shop
+  localStorage.setItem(key, JSON.stringify({
+    orders, favorites, baskets, addresses, privateView, name: shop.user.name
+  }))
   return result
 }
 
