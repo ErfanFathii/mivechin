@@ -16,6 +16,8 @@ for (const folder of ['pages', 'public']) {
 mkdirSync('_site/demo', { recursive: true })
 for (const file of ['start.js', 'store.js']) cpSync('demo/' + file, '_site/demo/' + file)
 for (const file of ['Lucide-LICENSE.txt', 'Vazirmatn-LICENSE.txt']) cpSync('docs/' + file, '_site/' + file)
+mkdirSync('_site/guide', { recursive: true })
+cpSync('docs/Build Guide.html', '_site/guide/index.html')
 const styles = ['base', 'layout', 'shop', 'tools', 'account']
 const shell = `<!doctype html>
 <html lang="fa" dir="rtl" data-base="${base}">

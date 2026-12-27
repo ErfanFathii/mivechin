@@ -1,6 +1,18 @@
 # Mivechin · Version 2
 
-A Persian fruit shop that helps households decide what to buy, when to use it and which recipe fits what they already have. This is a local undergraduate course project.
+[Open the demo](https://erfanfathii.github.io/mivechin/) · [Try the planner](https://erfanfathii.github.io/mivechin/planner/) · [Read the build prompts](https://erfanfathii.github.io/mivechin/guide/) · [View merged pull requests](https://github.com/ErfanFathii/mivechin/pulls?q=is%3Apr+is%3Amerged)
+
+A Persian fruit shop that helps households decide what to buy, when to use it and which recipe fits what they already have. This is an undergraduate course project.
+
+[![Mivechin homepage with the planner, calendar and kitchen](docs/homepage.png)](https://erfanfathii.github.io/mivechin/)
+
+## Try the classroom demo
+
+Compare the two baskets for three people over five days. Open the daily schedule to see where the extra portions go. Then try the [smoothie recipe](https://erfanfathii.github.io/mivechin/recipe/pink/), buy its two fruit ingredients and mark one pack as used in the calendar. Revisit the recipe to see what changed.
+
+The public demo has one fictional shopper and two sample addresses. Orders, favorites, baskets and consumption stay in that browser. Use the reset button in the account screen to start again. The local version includes registration, password recovery, personal addresses and SQLite storage. Both versions simulate purchases.
+
+The first three pull requests import the approved prototype. Each of the nine numbered commits includes an AI-assisted reconstruction of its build prompt. The subsequent pull requests adapt the site to GitHub Pages and automate deployment.
 
 ## Run locally
 
@@ -9,6 +21,7 @@ Use Node.js 24. No package installation, API key or separate database service is
 - On Windows, double-click **Start Mivechin.cmd**.
 - From a terminal in this folder, run `node server.js` and open [the shop](http://127.0.0.1:3220/). Keep the terminal open. Press Ctrl+C to stop.
 - Run `node --test` for the automated checks. The tests use isolated in-memory databases.
+- Run `node demo/build.js` to generate the public version in `_site`. GitHub Actions runs tests on pull requests and publishes successful builds from main at the `/mivechin/` project path.
 - Start with a fictional account or explore as a guest. There is no preconfigured administrator or shared login.
 
 ## Review materials
