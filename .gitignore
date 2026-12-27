@@ -1,0 +1,8 @@
+data/
+node_modules/
+*.log
+public/fonts/IRANYekan*.woff2
+
+_site/
+.env
+*.sqlite*
