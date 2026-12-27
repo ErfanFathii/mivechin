@@ -1,0 +1,12 @@
+{
+  "name": "mivechin",
+  "version": "2.0.0",
+  "description": "A Persian fruit shop for a local course presentation",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
