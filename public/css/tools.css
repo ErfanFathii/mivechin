@@ -1,0 +1,155 @@
+.banner { color: var(--feature); min-height: 174px; padding: 28px 4%; margin-bottom: 26px }
+.banner > img { width: 46%; object-position: 0 42%; right: auto; mask-image: linear-gradient(90deg, black 62%, transparent) }
+.banner p { color: var(--feature); font-size: 1.02rem; margin-top: 5px }
+.banner div { max-width: 62% }
+.recipes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin-top: 24px }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 7px; margin-block: 18px }
+.calendar button { min-height: 99px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0; font-size: .82rem; border-radius: 12px; background: #e9f6eb; color: var(--forest); border: 1px solid transparent }
+.calendar button:disabled { background: #fafbf9; opacity: 1; color: var(--muted); border-color: var(--hair) }
+.calendar button:hover:enabled, .calendar button[aria-pressed=true] { border-color: var(--green); background: #cff0d9 }
+.calendar span { display: flex; align-items: center; font-size: .72rem; color: var(--forest); direction: ltr }
+.calendar img { width: 34px; height: 34px; mix-blend-mode: multiply }
+#day-label { padding: 8px 0; color: var(--green) }
+@media (max-width: 600px) {
+  .calendar { gap: 4px }
+  .calendar button { min-height: 81px; border-radius: 9px; font-size: .64rem; padding: 6px 0 }
+  .calendar small { font-size: .59rem }
+  .calendar img { width: 24px; height: 24px }
+  .calendar span { font-size: .54rem }
+  .calendar button b { line-height: 1.5 }
+}
+.recipe-card { border: 1px solid var(--hair); overflow: hidden; border-radius: 22px; background: white; transition: box-shadow .22s }
+.recipe-card:hover { box-shadow: var(--shadow) }
+.recipe-card img { object-fit: cover; width: 100%; aspect-ratio: 1.55; transition: transform .24s }
+.recipe-card:hover img { transform: scale(1.035) }
+.recipe-card div { padding: 18px 20px 21px }
+.recipe-card p { color: var(--muted); font-size: .86rem; display: flex; align-items: center; gap: 6px }
+.recipe-card .icon { width: 17px }
+.recipe-card h3 { font-size: 1.13rem; margin-top: 6px }
+.recipe-card b { color: var(--green); font-size: .8rem }
+.recipe-page { align-items: center; gap: 5% }
+.dish { width: 100%; object-fit: cover; border-radius: 26px }
+.recipe-page h1 { line-height: 1.35 }
+.ingredients { list-style: none; padding: 0; margin: 0 }
+.ingredients li, .ingredients a { display: flex; align-items: center; gap: 10px }
+.ingredients li { border-top: 1px solid var(--hair); padding: 12px 0; flex-wrap: wrap }
+.ingredients img { width: 42px; height: 42px; object-fit: contain }
+.ingredients span { margin-right: auto }
+.ingredients small { color: var(--green) }
+.method { margin: 38px 0 0; width: 100% }
+.method ol { margin: 0; line-height: 2.4; padding-right: 22px }
+.method li::marker { color: var(--green); font-weight: 840 }
+
+.planner-page { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 24px; align-items: start }
+#preferences { gap: 24px }
+#preferences h2 .icon, #suggestion h2 .icon { color: var(--green) }
+#preferences fieldset { border: 0; margin: 0; padding: 0; min-width: 0 }
+#preferences legend { font-weight: 770; font-size: .9rem; margin-bottom: 9px }
+#budget { color: var(--green); font-weight: 850; font-size: 1.11rem }
+#preferences input[type=range] { width: 100%; margin: 10px 0 0; accent-color: var(--green); cursor: pointer; min-height: 27px }
+.pills { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px }
+.pills label { cursor: pointer; position: relative }
+.pills input { position: absolute; opacity: 0 }
+.pills span { padding: 10px 3px; border: 1px solid var(--hair); border-radius: 13px; display: block; text-align: center; font-weight: 600 }
+.pills input:checked + span { background: var(--pale); color: var(--green); border-color: var(--green) }
+.pills input:focus-visible + span { outline: 2px solid var(--green) }
+.omit { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-height: 210px; overflow-y: auto }
+.omit label { display: flex; gap: 5px; align-items: center; font-size: .84rem; cursor: pointer; min-height: 36px }
+details { border-top: 1px solid var(--hair); padding-top: 9px }
+summary { font-size: .93rem; font-weight: 740; padding: 10px 0 }
+#goal { font-size: .88rem; font-weight: 720; color: var(--green) }
+.explain { margin-top: 20px }
+.explain p { padding: 15px 0; line-height: 2.3 }
+.jump { display: none }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-block: 12px }
+.compare button { display: grid; grid-template-columns: 1fr auto; text-align: start; padding: 12px 15px; border: 1px solid var(--hair); border-radius: 15px; font-size: .88rem }
+.compare span { grid-column: 1/-1; color: var(--muted); font-size: .78rem }
+.compare button:hover, .compare button[aria-pressed=true] { border-color: var(--green); color: var(--green); background: var(--pale) }
+#suggestion [data-raise] { padding: 4px; white-space: normal; flex-wrap: wrap; font-size: .83rem }
+@media (max-width: 1280px) {
+  .compare button { grid-template-columns: 1fr; padding: 9px 10px; font-size: .82rem }
+  .compare span { font-size: .71rem }
+}
+#suggestion > .hint { margin: 9px 0 13px }
+#suggestion .pin[aria-pressed=true] { color: var(--green); background: var(--pale) }
+.pin[aria-pressed=true] svg { fill: #b7e5c7 }
+.plan-result { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; background: var(--shade); border-radius: 14px; padding: 15px; margin: 12px 0 4px; font-size: .93rem }
+.plan-result b { color: var(--forest); font-size: 1.15rem }
+#suggestion .tools .primary { flex: 1 }
+#save-form { margin-top: 12px }
+#save-form input { flex: 1; width: 100% }
+#save-form a { width: 100% }
+.pack-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 5px }
+.pack-actions button { padding: 6px 12px; font-size: .8rem; min-height: 44px }
+.item b .icon { width: 17px; vertical-align: middle; margin-left: 6px }
+
+/* A serving is one household member's share on one day. */
+.schedule .hint { margin-block: 9px 18px }
+.daily {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(120px, 26%); gap: 12px;
+  align-items: center; padding: 18px 0; border-top: 1px solid var(--hair);
+}
+.daily span { color: var(--muted); font-size: .82rem }
+.slots { display: flex; gap: 6px; flex-wrap: wrap }
+.portion { width: clamp(38px, 3.8vw, 55px); aspect-ratio: 1; background: var(--shade); border-radius: 50%; display: grid; place-items: center }
+.portion img { width: 84%; height: 84%; object-fit: contain; mix-blend-mode: multiply }
+.portion:hover { background: var(--pale); transform: translateY(-2px) }
+.vacant { background: white; border: 1px dashed #dfad71 }
+.schedule progress { width: 100%; accent-color: var(--green) }
+@media (max-width: 1150px) {
+  .daily { grid-template-columns: 112px 1fr; gap: 8px }
+  .daily > span { grid-column: 2 }
+}
+@media (max-width: 540px) {
+  .daily { grid-template-columns: 1fr }
+  .daily > span { grid-column: 1 }
+  .daily > div:first-child { display: flex; align-items: center; justify-content: space-between }
+  .slots { gap: 3px }
+  .portion { width: min(14%, 44px) }
+  .schedule .heading { gap: 14px }
+}
+@media print {
+  body:has(.schedule) { padding: 0 }
+  .schedule { width: 100% }
+  .schedule .columns { display: block }
+  .schedule .btn, .schedule .crumbs, body:has(.schedule) :is(.site-header, .bottom-nav, footer) { display: none }
+  .schedule .box { box-shadow: none; padding: 12px; border: 0 }
+  .daily { grid-template-columns: 115px 1fr 25%; padding: 9px 0; break-inside: avoid }
+  .daily > span { grid-column: 3 }
+  .schedule aside { break-inside: avoid; gap: 5px }
+}
+
+@media (max-width: 995px) {
+  .recipes { gap: 14px }
+  .recipe-card h3 { font-size: .98rem }
+  .recipe-card div { padding: 12px }
+  .banner { min-height: 145px }
+  .banner p { font-size: .87rem }
+  .planner-page { grid-template-columns: 1fr; max-width: 740px; margin-inline: auto }
+  .jump { display: flex }
+}
+@media (max-width: 760px) {
+  .banner { padding: 18px; margin-bottom: 16px; border-radius: 18px; min-height: 134px }
+  .banner h1 { font-size: 1.44rem }
+  .banner p { font-size: .79rem; line-height: 1.85 }
+  .banner > img { width: 49%; object-position: 18% center }
+  .banner div { max-width: 62% }
+  .recipes { grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 15px; gap: 12px }
+  .recipe-card { border-radius: 16px }
+  .recipe-card h3 { font-size: .85rem }
+  .recipe-card p { font-size: .72rem; gap: 4px }
+  .recipe-card img { aspect-ratio: 1.04 }
+  .home .recipe-card:first-child { grid-column: 1/-1 }
+  .home .recipe-card:first-child img { aspect-ratio: 2 }
+  .recipe-page { gap: 20px }
+  .dish { max-height: 315px }
+  .recipe-page .stack { gap: 12px }
+  .ingredients li { font-size: .85rem }
+  .planner-page { gap: 14px }
+  #preferences { gap: 15px }
+  #preferences h2, #suggestion h2 { font-size: 1.07rem; gap: 7px }
+  #suggestion .btn.text { font-size: .76rem; padding: 5px 0; gap: 5px }
+  .plan-result { padding: 10px; font-size: .81rem; gap: 6px }
+  .plan-result b { font-size: .95rem }
+  .pack-actions { width: 100%; justify-content: end }
+}
