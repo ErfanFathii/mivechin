@@ -7,6 +7,8 @@ main input:not([type=checkbox],[type=radio],[type=range],[type=hidden]), main te
 }
 main input:focus, main textarea:focus { outline: 2px solid #07844f55; border-color: var(--green) }
 main input[type=radio], main input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--green); flex: none }
+.account-grid form + section.box { max-width: 655px; margin-top: 20px }
+.account-grid .identity > div { min-width: 0 }
 textarea { resize: vertical }
 .password { display: block; position: relative }
 .password .square { position: absolute; right: 4px; bottom: 4px; color: var(--muted) }

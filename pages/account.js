@@ -59,14 +59,47 @@ const menu = [
   ['security', 'key-round', 'امنیت حساب']
 ]
 
+// The static build and the account menu must expose the same destinations.
+export const accountPaths = menu.map(([id]) => id === 'home' ? 'account' : 'account/' + id)
+
+function demoProfile(shop) {
+  return `<form class="box" method="post" data-api="profile" data-next="/account/profile" autocomplete="off">
+    <p class="notice">از نام مستعار استفاده کنید. این اطلاعات فقط در همین مرورگر ذخیره می‌شود.</p>
+    <label>نام نمایشی
+      <input name="name" value="${escape(shop.user.name)}" required minlength="2" maxlength="60">
+    </label>
+    <div><h3>شماره نمونه</h3><p><bdi dir="ltr">${shop.user.phone}</bdi></p></div>
+    <button class="btn primary">ذخیره تغییرات</button>
+  </form>`
+}
+
+function demoSecurity(shop) {
+  return `<form class="box" method="post" data-api="privacy" data-next="/account/security">
+    <h2 class="row">${icon('shield-check')} حریم خصوصی در این مرورگر</h2>
+    <p>حساب آزمایشی رمز عبور ندارد. تغییر رمز و بازیابی حساب در نسخه محلی فروشگاه در دسترس است.</p>
+    <label class="choice">
+      <input type="checkbox" name="privateView" ${shop.privateView ? 'checked' : ''}>
+      <span><b>مخفی کردن مشخصات هنگام نمایش</b>
+        <span>نام در بالای سایت و پنل حساب، و نام و نشانی روی رسیدها پنهان می‌شود. این گزینه دسترسی به اطلاعات را قفل نمی‌کند.</span>
+      </span>
+    </label>
+    <button class="btn primary">ذخیره تنظیمات</button>
+  </form>
+  <section class="box stack">
+    <h3>پاک‌سازی این مرورگر</h3>
+    <p>با بازنشانی، تغییرات پروفایل، نشانی‌ها، سفارش‌ها، سبدها و علاقه‌مندی‌های شما حذف می‌شوند.</p>
+    <button class="btn danger subtle" data-clear-demo>پاک کردن اطلاعات آزمایشی</button>
+  </section>`
+}
+
 export function account(shop, section = 'home') {
   const current = menu.find(row => row[0] === section)
   if (!current) return
-  const titles = menu.map(([id, image, label]) => link(id === 'home' ? '/account' : '/account/' + id,
+  const titles = menu.map(([id, image, label], index) => link('/' + accountPaths[index],
     icon(image) + label, section === id ? 'selected' : '')).join('')
   const content = {
-    home: dashboard, orders: orders, baskets: saved, addresses: addresses, security: security,
-    profile: data => `<form class="box" method="post" data-api="profile">
+    home: dashboard, orders: orders, baskets: saved, addresses: addresses, security: shop.demo ? demoSecurity : security,
+    profile: shop.demo ? demoProfile : data => `<form class="box" method="post" data-api="profile">
       ${details(data.user)}<button class="btn primary">ذخیره تغییرات</button></form>`,
     favorites: data => !data.favorites.length ? empty('heart', 'هنوز میوه‌ای ذخیره نکرده‌اید') :
       cards(data.favorites.map(byId), data)
@@ -76,10 +109,10 @@ export function account(shop, section = 'home') {
     <div class="account-grid">
       <aside class="box">
         <div class="identity row">${icon('circle-user-round')}
-          <div><h3>${escape(shop.user.name)}</h3><p>${shop.user.phone}</p></div>
+          <div><h3>${shop.privateView ? 'حساب من' : escape(shop.user.name)}</h3><p><bdi dir="ltr">${shop.user.phone}</bdi></p></div>
         </div>
         <nav>${titles}${link('/fresh', icon('calendar-days') + 'تقویم تازگی', '')}
-          <button class="danger" data-logout>${icon('log-out')}خروج از حساب</button>
+          ${shop.demo && section === 'security' ? '' : `<button class="danger" data-logout>${icon('log-out')}خروج از حساب</button>`}
         </nav>
       </aside>
       <section><h1>${current[2]}</h1>${content[section](shop)}</section>
@@ -135,7 +168,8 @@ export function receipt(shop, id, success) {
       </section>
       <aside class="box stack">
         <h2>اطلاعات تحویل</h2>
-        <p>${escape(order.recipient)}<br>${escape(order.destination)}</p>
+        ${shop.privateView ? link('/account/security', icon('eye-off') + ' مشخصات پنهان است · تنظیمات', 'more')
+          : `<p>${escape(order.recipient)}<br>${escape(order.destination)}</p>`}
         <p>${date(order.created + 86400000)}، ساعت ${order.slot === 'morning' ? '۹ تا ۱۳' : '۱۶ تا ۲۰'}</p>
         <div class="between">ارسال<span>${order.shipping ? money(order.shipping) : 'رایگان'}</span></div>
         <div class="between"><b>پرداخت در محل</b><strong>${money(order.total)}</strong></div>
@@ -177,14 +211,15 @@ export function addressForm(shop, id, checkout) {
   const title = address.id ? 'ویرایش نشانی' : 'نشانی جدید'
   return { title, html: `
     ${crumbs(link(back, checkout ? 'تکمیل سفارش' : 'نشانی‌ها', ''), title)}
-    <form class="box narrow" method="post" data-api="address" data-next="${back}">
+    <form class="box narrow" method="post" data-api="address" data-next="${back}" ${shop.demo ? 'autocomplete="off"' : ''}>
       <h1>${title}</h1>
+      ${shop.demo ? '<p class="notice">برای خرید آزمایشی از نشانی ساختگی استفاده کنید. اطلاعات فقط در این مرورگر می‌ماند.</p>' : ''}
       <input type="hidden" name="id" value="${address.id || ''}">
       <label>عنوان نشانی<input name="title" value="${escape(address.title)}" placeholder="خانه، محل کار و …"
         required minlength="2" maxlength="24"></label>
-      <label>شهر<input name="city" value="${escape(address.city)}" autocomplete="address-level2"
+      <label>شهر<input name="city" value="${escape(address.city)}" autocomplete="${shop.demo ? 'off' : 'address-level2'}"
         required minlength="2" maxlength="40"></label>
-      <label>نشانی کامل<textarea name="street" rows="3" autocomplete="street-address"
+      <label>نشانی کامل<textarea name="street" rows="3" autocomplete="${shop.demo ? 'off' : 'street-address'}"
         placeholder="خیابان، کوچه، پلاک و واحد" required minlength="8" maxlength="250">${escape(address.street)}</textarea></label>
       <div class="row"><button class="btn primary">ذخیره نشانی</button>${link(back, 'انصراف', 'btn subtle')}</div>
     </form>` }

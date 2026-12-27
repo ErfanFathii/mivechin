@@ -29,17 +29,11 @@ for (const form of content.querySelectorAll('form[action]')) {
   form.action = page(form.getAttribute('action'))
 }
 
-// Keep the public classroom exercise free of private forms.
-for (const link of content.querySelectorAll('a[href]')) {
-  const relative = link.pathname.slice(base.length)
-  if (/^\/(address\/|account\/(security|profile|addresses)\/)/.test(relative)) link.remove()
-}
-const reset = content.querySelector('[data-logout]')
-if (reset) {
+for (const reset of content.querySelectorAll('[data-logout], [data-clear-demo]')) {
   reset.removeAttribute('data-logout')
   reset.textContent = 'پاک کردن اطلاعات آزمایشی'
   reset.onclick = () => {
-    if (!confirm('سفارش‌ها، سبد و علاقه‌مندی‌های آزمایشی پاک شوند؟')) return
+    if (!confirm('همه اطلاعات آزمایشی این مرورگر، شامل پروفایل، نشانی‌ها، سفارش‌ها، سبدها و علاقه‌مندی‌ها پاک شوند؟')) return
     clearDemo()
     location.replace(page('/'))
   }

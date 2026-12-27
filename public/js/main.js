@@ -100,7 +100,7 @@ document.querySelectorAll('form[data-api]').forEach(form => {
         output.hidden = false
         return
       }
-      if (['profile', 'password'].includes(action)) sessionStorage.setItem('flash', 'تغییرات ذخیره شد')
+      if (['profile', 'password', 'privacy', 'address'].includes(action)) sessionStorage.setItem('flash', 'تغییرات ذخیره شد')
       location.replace(page(form.dataset.next || '/account'))
     } catch (error) {
       if (error instanceof TypeError) return errorMessage(error)
@@ -128,6 +128,11 @@ document.querySelector('.search-toggle').onclick = event => {
 
 mergeGuestCart()
 updateCart()
+// On phones the account menu scrolls horizontally. Keep the current tab visible.
+const selected = document.querySelector('.account-grid nav .selected')
+if (selected && selected.parentElement.scrollWidth > selected.parentElement.clientWidth) {
+  selected.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' })
+}
 document.addEventListener('cart-change', updateCart)
 window.addEventListener('storage', () => document.dispatchEvent(new Event('cart-change')))
 window.addEventListener('pageshow', event => { if (event.persisted) location.reload() })
